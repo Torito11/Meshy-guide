@@ -9,6 +9,9 @@ Actualizado: 2026-11-29 10:05 UTC
 ## Bloqueado
 - Abrir sitios de terceros directamente: bloqueado por el sistema de seguridad. Se usa WebSearch con `allowed_domains`.
 
+## Esperando al usuario
+- Sí o no para 3 publicaciones de Workana en el panel (reel animado, creativos de seguros, piezas de estética). Con un sí: hacer la muestra y la propuesta escrita para que la envíe un adulto.
+
 ## Siguiente paso concreto
 1. Leer el panel para ver decisiones del usuario sobre opp-1 y opp-5.
 2. Si aprobó alguna: preparar la versión final con los datos que el negocio entregue (fotos, número elegido, tarifas).

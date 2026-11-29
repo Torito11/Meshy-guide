@@ -28,6 +28,6 @@ Construir un portafolio real, encontrar oportunidades verificables con negocios 
 3. Ampliar el portafolio con un proyecto de otro tipo (por ejemplo, catálogo de productos o landing de servicios).
 
 ## Estado general
-- Proyectos en portafolio: 5 (ver `PORTFOLIO_INDEX.md`).
-- Oportunidades investigadas: 7; 2 con propuesta preparada (ver panel y `OPPORTUNITIES.md`).
+- Proyectos en portafolio: 4 (ver `PORTFOLIO_INDEX.md`).
+- Oportunidades investigadas: 12 (7 negocios + 5 publicaciones de Workana); 2 propuestas preparadas y 3 publicaciones esperando sí o no (ver panel y `OPPORTUNITIES.md`).
 - Propuestas enviadas: 0. Ventas: 0.

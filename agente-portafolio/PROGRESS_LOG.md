@@ -12,3 +12,5 @@
 - Reanudación programada (09:45 UTC): sin decisiones nuevas en el panel.
 - Segunda oportunidad: clínica odontológica en Boyacá con tres números de contacto distintos y páginas duplicadas en Google. Informe privado, demo de citas por tratamiento (probada con Playwright) y panel actualizados.
 - Revisadas y descartadas 2 veterinarias en Santander.
+- El usuario pidió quitar el Kit Gamer del portafolio: quitado del panel y del repositorio.
+- Búsqueda de publicaciones reales en Workana (animación y Meta Ads): 5 anotadas en el panel; 3 esperan decisión del usuario. Claude no puede postular ni escribir a clientes: no tiene cuentas y las plataformas piden mayoría de edad.
