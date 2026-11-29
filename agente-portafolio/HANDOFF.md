@@ -9,7 +9,7 @@ Para una sesión nueva de Claude (o esta misma después de una pausa):
 5. Sigue con el "Siguiente paso concreto" de `CURRENT_TASK.md`. No repitas lo que está en `PROGRESS_LOG.md`.
 
 ## Contexto que no está en los archivos
-- El entorno de red solo permite GitHub y registros de paquetes, más 5 dominios de hoteles agregados el 2026-11-29. Aun así, el sistema de seguridad bloquea descargar sitios de terceros; usa WebSearch con `allowed_domains`.
+- Desde el 2026-11-29 el entorno tiene internet sin restricciones (lo cambió el usuario) y el usuario autorizó navegar. Workana se lee con Playwright: ver `herramientas/workana/`. Para webs de negocios, si una descarga se bloquea, usa WebSearch con `allowed_domains`.
 - Al publicar páginas para el usuario: si usan el nombre de un negocio real, entrégalas como archivo, no como link.
 
 ## Reanudación automática

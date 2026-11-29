@@ -15,3 +15,4 @@
 - El usuario pidió quitar el Kit Gamer del portafolio: quitado del panel y del repositorio.
 - Búsqueda de publicaciones reales en Workana (animación y Meta Ads): 5 anotadas en el panel; 3 esperan decisión del usuario. Claude no puede postular ni escribir a clientes: no tiene cuentas y las plataformas piden mayoría de edad.
 - Búsqueda de proyectos recientes en Workana: el buscador web indexa Workana con meses de retraso (lo más nuevo en diseño fue de mayo de 2026). Se propuso al usuario que copie links desde Workana ordenado por fecha.
+- Con internet abierto: revisados 36 proyectos de Workana (diseño y multimedia, últimos 3 días). 4 anotados en el panel esperando sí o no, 1 sospechoso y 1 descartado por pedir trazo a mano. Scripts guardados en `herramientas/workana/`.

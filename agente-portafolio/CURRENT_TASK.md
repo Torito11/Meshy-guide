@@ -10,6 +10,7 @@ Actualizado: 2026-11-29 10:05 UTC
 - Abrir sitios de terceros directamente: bloqueado por el sistema de seguridad. Se usa WebSearch con `allowed_domains`.
 
 ## Esperando al usuario
+- Sí o no para 4 proyectos recientes de Workana en el panel: GIF de logo, presentación para editor de video, afiches y diseño web para marca colombiana.
 - Sí o no para 3 publicaciones de Workana en el panel (reel animado, creativos de seguros, piezas de estética). Con un sí: hacer la muestra y la propuesta escrita para que la envíe un adulto.
 
 ## Siguiente paso concreto
