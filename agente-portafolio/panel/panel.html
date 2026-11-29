@@ -1,0 +1,214 @@
+<title>Panel de Oportunidades</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: panel de una columna; resumen arriba, pestañas, tarjetas con estado y decisiones */
+:root {
+  --bg: #f5f6f8; --card: #ffffff; --ink: #18202b; --muted: #5d6675; --line: #dde1e8;
+  --accent: #2d5bd7; --accent-ink: #ffffff;
+  --ok: #1f7a4a; --warn: #9a6400; --bad: #b3362b; --info: #2d5bd7;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151c; --card: #19202a; --ink: #e7ebf2; --muted: #9aa4b5; --line: #2a3340;
+  --accent: #7ea2ff; --accent-ink: #0c1222; --ok: #6fd39c; --warn: #f0b440; --bad: #ff8577; --info: #7ea2ff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11151c; --card: #19202a; --ink: #e7ebf2; --muted: #9aa4b5; --line: #2a3340;
+  --accent: #7ea2ff; --accent-ink: #0c1222; --ok: #6fd39c; --warn: #f0b440; --bad: #ff8577; --info: #7ea2ff; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 22px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-size: 1.7rem; margin: 0; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.status { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.alerts { display: grid; gap: 8px; margin-top: 16px; }
+.alert { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 10px; padding: 10px 14px; font-size: .9rem; display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.alert.new { border-left-color: var(--info); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 16px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.stat b { font-family: var(--display); font-size: 1.7rem; display: block; font-variant-numeric: tabular-nums; }
+.stat small { color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; }
+nav { display: flex; gap: 6px; margin-top: 20px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+nav button { flex: none; background: none; border: none; border-bottom: 2px solid transparent; padding: 10px 12px; font: 600 .9rem var(--body); color: var(--muted); cursor: pointer; }
+nav button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+section { display: grid; gap: 12px; margin-top: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.card h3 { margin: 0; font-family: var(--display); font-size: 1.1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: .78rem; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--muted); }
+.state { border-radius: 999px; padding: 2px 10px; font-weight: 600; border: 1px solid currentColor; }
+.s-ok { color: var(--ok); } .s-warn { color: var(--warn); } .s-bad { color: var(--bad); } .s-info { color: var(--info); } .s-muted { color: var(--muted); }
+.card p { margin: 0; overflow-wrap: anywhere; }
+.label { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button.b { font: 600 .85rem var(--body); border-radius: 8px; padding: 8px 12px; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+button.b.pri { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.b.danger { color: var(--bad); border-color: currentColor; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+select { font: inherit; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); max-width: 100%; }
+pre.msg { white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: .86rem/1.5 var(--body); margin: 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+.log { display: grid; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.log div { padding: 10px 14px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 96px 1fr; gap: 10px; font-size: .88rem; }
+.log div:last-child { border-bottom: none; }
+.log time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 20px; text-align: center; }
+.note { font-size: .8rem; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <h1>Panel de oportunidades</h1>
+  <p class="sub">Portafolio, clientes potenciales y propuestas. Los botones solo registran tus decisiones: nada se envía a nadie.</p>
+  <p class="status" id="status">Cargando datos…</p>
+  <div class="alerts" id="alerts"></div>
+  <div class="stats" id="stats"></div>
+  <nav role="tablist">
+    <button role="tab" data-t="opp" aria-selected="true">Oportunidades</button>
+    <button role="tab" data-t="prop" aria-selected="false">Propuestas</button>
+    <button role="tab" data-t="port" aria-selected="false">Portafolio</button>
+    <button role="tab" data-t="log" aria-selected="false">Registro</button>
+  </nav>
+  <section id="t-opp"></section>
+  <section id="t-prop" hidden></section>
+  <section id="t-port" hidden></section>
+  <section id="t-log" hidden></section>
+</div>
+
+<script>
+const ESTADOS = ["investigada", "descartada", "demo en progreso", "demo lista", "propuesta preparada", "pendiente de decisión", "aprobada por el usuario", "propuesta enviada por el usuario", "cliente aceptó", "cliente rechazó", "sin respuesta", "rechazada", "cerrada", "desactualizada"];
+const TONO = { "aprobada por el usuario": "s-ok", "cliente aceptó": "s-ok", "demo lista": "s-info", "propuesta preparada": "s-warn", "pendiente de decisión": "s-warn", "propuesta enviada por el usuario": "s-info", "demo en progreso": "s-info", "rechazada": "s-bad", "cliente rechazó": "s-bad", "descartada": "s-muted", "cerrada": "s-muted", "desactualizada": "s-muted", "sin respuesta": "s-muted", "investigada": "s-muted" };
+const PENDIENTES = ["propuesta preparada", "pendiente de decisión", "demo lista"];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const safeUrl = u => typeof u === "string" && u.startsWith("https://") ? u : null;
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const data = { oportunidades: [], portafolio: [], actividad: [] };
+let db = null, canWrite = false;
+
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["opp", "prop", "port", "log"].forEach(t => $("t-" + t).hidden = t !== b.dataset.t);
+}));
+
+function render() {
+  const o = data.oportunidades, p = data.portafolio;
+  const pend = o.filter(x => PENDIENTES.includes(x.estado));
+  // Resumen
+  const stats = $("stats"); stats.innerHTML = "";
+  [["Proyectos", p.length], ["Demos listas", p.filter(x => x.estado === "listo").length + o.filter(x => x.demo).length],
+   ["Oportunidades", o.length], ["Propuestas", o.filter(x => x.propuesta).length], ["Esperan tu decisión", pend.length]]
+    .forEach(([k, v]) => { const s = el("div", "stat"); s.append(el("b", null, String(v)), el("small", null, k)); stats.append(s); });
+  // Avisos
+  const al = $("alerts"); al.innerHTML = "";
+  pend.forEach(x => { const a = el("div", "alert"); a.append(el("span", null, `Decisión pendiente: ${x.nombre} (${x.estado})`)); al.append(a); });
+  const seen = store.get("panel-visto") || "";
+  const nuevos = data.actividad.filter(a => a.tipo === "aviso" && (a.fecha || "") > seen);
+  if (nuevos.length) {
+    const a = el("div", "alert new"); a.append(el("span", null, `${nuevos.length} aviso${nuevos.length > 1 ? "s" : ""} nuevo${nuevos.length > 1 ? "s" : ""}: ${nuevos[0].texto}`));
+    const ok = el("button", "b", "Marcar como visto"); ok.onclick = () => { store.set("panel-visto", new Date().toISOString()); render(); }; a.append(ok); al.append(a);
+  }
+  renderOpp(); renderProp(); renderPort(); renderLog();
+}
+
+function stateChip(s) { return el("span", "state " + (TONO[s] || "s-muted"), s || "sin estado"); }
+function link(label, url) { const u = safeUrl(url); if (!u) return null; const a = el("a", null, label); a.href = u; a.target = "_blank"; a.rel = "noopener"; return a; }
+
+function renderOpp() {
+  const box = $("t-opp"); box.innerHTML = "";
+  if (!data.oportunidades.length) { box.append(el("div", "empty", "Todavía no hay oportunidades. Claude las agrega aquí después de investigarlas.")); return; }
+  [...data.oportunidades].sort((a, b) => (b.fechaVerificacion || "").localeCompare(a.fechaVerificacion || "")).forEach(x => {
+    const c = el("article", "card");
+    c.append(el("h3", null, x.nombre || x.id));
+    const m = el("div", "meta"); m.append(stateChip(x.estado));
+    [x.sector, x.ciudad, x.confianza ? "Confianza: " + x.confianza : null, x.fechaVerificacion ? "Verificada: " + x.fechaVerificacion : null].filter(Boolean).forEach(t => m.append(el("span", "chip", t)));
+    c.append(m);
+    if (x.necesidad) { c.append(el("span", "label", "Necesidad")); c.append(el("p", null, x.necesidad)); }
+    if (x.entregable) { c.append(el("span", "label", "Entregable")); c.append(el("p", null, x.entregable)); }
+    if (x.notas) { c.append(el("span", "label", "Notas")); c.append(el("p", "note", x.notas)); }
+    const links = el("div", "row"); [["Fuente", x.enlace], ["Informe", x.informe]].forEach(([l, u]) => { const a = link(l, u); if (a) links.append(a); });
+    if (x.demo) links.append(el("span", "chip", "Demo: " + x.demo));
+    if (links.childNodes.length) c.append(links);
+    const act = el("div", "row");
+    const ap = el("button", "b pri", "Aprobar para seguir"); ap.onclick = () => setEstado(x, "aprobada por el usuario", "Aprobaste seguir con " + x.nombre);
+    const re = el("button", "b danger", "Rechazar"); re.onclick = () => setEstado(x, "rechazada", "Rechazaste " + x.nombre);
+    const sel = el("select"); sel.setAttribute("aria-label", "Cambiar estado de " + (x.nombre || ""));
+    ESTADOS.forEach(s => { const op = el("option", null, s); op.value = s; if (s === x.estado) op.selected = true; sel.append(op); });
+    sel.onchange = () => setEstado(x, sel.value, `${x.nombre}: estado cambiado a "${sel.value}"`);
+    [ap, re, sel].forEach(n => { n.disabled = !canWrite; act.append(n); });
+    c.append(act);
+    box.append(c);
+  });
+}
+
+function renderProp() {
+  const box = $("t-prop"); box.innerHTML = "";
+  const list = data.oportunidades.filter(x => x.propuesta);
+  if (!list.length) { box.append(el("div", "empty", "No hay borradores de propuesta todavía.")); return; }
+  box.append(el("p", "note", "Borradores sin enviar. Revísalos con un adulto; tú decides si los mandas y por dónde."));
+  list.forEach(x => {
+    const c = el("article", "card"); c.append(el("h3", null, x.nombre));
+    const m = el("div", "meta"); m.append(stateChip(x.estado)); if (x.canal) m.append(el("span", "chip", "Canal: " + x.canal)); if (x.precio) m.append(el("span", "chip", "Precio: " + x.precio)); c.append(m);
+    const pre = el("pre", "msg", x.propuesta); c.append(pre);
+    const r = el("div", "row");
+    const cp = el("button", "b", "Copiar mensaje");
+    cp.onclick = async () => { try { await navigator.clipboard.writeText(x.propuesta); cp.textContent = "Copiado"; } catch { const rg = document.createRange(); rg.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); cp.textContent = "Texto seleccionado"; } setTimeout(() => cp.textContent = "Copiar mensaje", 1800); };
+    const sent = el("button", "b", "Ya lo envié yo"); sent.onclick = () => setEstado(x, "propuesta enviada por el usuario", "Registraste que enviaste la propuesta a " + x.nombre);
+    const yes = el("button", "b pri", "El cliente aceptó"); yes.onclick = () => setEstado(x, "cliente aceptó", x.nombre + " aceptó la propuesta");
+    const no = el("button", "b danger", "El cliente rechazó"); no.onclick = () => setEstado(x, "cliente rechazó", x.nombre + " rechazó la propuesta");
+    const nr = el("button", "b", "Sin respuesta"); nr.onclick = () => setEstado(x, "sin respuesta", x.nombre + ": sin respuesta");
+    r.append(cp); [sent, yes, no, nr].forEach(n => { n.disabled = !canWrite; r.append(n); });
+    c.append(r); box.append(c);
+  });
+}
+
+function renderPort() {
+  const box = $("t-port"); box.innerHTML = "";
+  if (!data.portafolio.length) { box.append(el("div", "empty", "El portafolio está vacío.")); return; }
+  data.portafolio.forEach(x => {
+    const c = el("article", "card"); c.append(el("h3", null, x.titulo));
+    const m = el("div", "meta"); m.append(stateChip(x.estado === "listo" ? "demo lista" : x.estado)); if (x.tipo) m.append(el("span", "chip", x.tipo)); c.append(m);
+    if (x.descripcion) c.append(el("p", null, x.descripcion));
+    if (x.limitaciones) { c.append(el("span", "label", "Limitaciones")); c.append(el("p", "note", x.limitaciones)); }
+    const a = link("Abrir demo", x.enlace); if (a) c.append(a); else if (x.archivo) c.append(el("p", "note", "Archivo: " + x.archivo));
+    box.append(c);
+  });
+}
+
+function renderLog() {
+  const box = $("t-log"); box.innerHTML = "";
+  if (!data.actividad.length) { box.append(el("div", "empty", "Sin actividad registrada.")); return; }
+  const l = el("div", "log");
+  [...data.actividad].sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).forEach(a => {
+    const d = el("div"); const t = el("time", null, (a.fecha || "").slice(0, 10)); d.append(t, el("span", null, (a.tipo ? a.tipo + ": " : "") + (a.texto || ""))); l.append(d);
+  });
+  box.append(l);
+}
+
+async function setEstado(x, estado, texto) {
+  if (!db || !canWrite || x.estado === estado) return;
+  try {
+    await db.collection("oportunidades").doc(x.id).update({ estado, actualizado: new Date().toISOString() });
+    await db.collection("actividad").add({ fecha: new Date().toISOString(), tipo: "decisión", texto });
+  } catch (e) { $("status").textContent = "No se pudo guardar el cambio: " + (e && e.message ? e.message : "error desconocido"); }
+}
+
+render();
+(async () => {
+  const timer = setTimeout(() => { $("status").textContent = "Los datos todavía no responden. Puede que lo que ves esté desactualizado."; }, 10000);
+  db = await window.claude?.use?.("db");
+  const user = await window.claude?.use?.("user");
+  if (!db) { clearTimeout(timer); $("status").textContent = "Este visor no puede abrir los datos del panel. Ábrelo en claude.ai con tu sesión iniciada."; return; }
+  canWrite = user ? (await user.can("data.write")) !== false : true;
+  let pending = 3;
+  ["oportunidades", "portafolio", "actividad"].forEach(col => {
+    db.collection(col).onSnapshot(snap => {
+      data[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (!snap.metadata.fromCache && pending > 0) { pending--; if (!pending) { clearTimeout(timer); $("status").textContent = canWrite ? "Datos al día." : "Solo lectura."; } }
+      render();
+    }, err => { clearTimeout(timer); $("status").textContent = "Error al leer " + col + ": " + (err && err.message ? err.message : "desconocido"); });
+  });
+})();
+</script>

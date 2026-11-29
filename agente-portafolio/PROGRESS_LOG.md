@@ -1,0 +1,11 @@
+# Registro de progreso
+
+## 2026-11-29
+- Kit Gamer (herramientas para el celular) creado y publicado.
+- Investigación de menús digitales para negocios de comida: evidencia en Fiverr y Workana, informe y demo de menú con pedido por WhatsApp.
+- Fase de skills: revisados `anthropics/skills` y `coreyhaines31/marketingskills`. Instalados `seo-audit`, `cro`, `copywriting` y `webapp-testing`. Verificado que aparecen en la sesión; `seo-audit` y `webapp-testing` usados.
+- Búsqueda de clientes reales en Boyacá: 4 hoteles y hostales revisados. Elegido un hotel con un problema comprobable en Google (detalles en el panel).
+- Se pidieron y aprobaron 5 dominios en la red del entorno; el sistema de seguridad igual bloqueó la descarga directa. Se trabajó con el índice de búsqueda.
+- Demo de reserva directa construida y probada (Playwright, 390 px y 1280 px, sin errores ni desborde).
+- Informe privado publicado. Panel de seguimiento con base de datos publicado y cargado con 4 oportunidades, 4 proyectos y 4 entradas de actividad.
+- Archivos de estado creados en `agente-portafolio/`.

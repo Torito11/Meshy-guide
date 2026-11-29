@@ -1,0 +1,16 @@
+# Cómo retomar
+
+Para una sesión nueva de Claude (o esta misma después de una pausa):
+
+1. Lee `MASTER_STATE.md` y luego `CURRENT_TASK.md`.
+2. Lee el panel: `ArtifactData` con `action: "list"` y `url: https://claude.ai/artifact/SpP8seQT7q2nM3bMwpnXUG` para las colecciones `oportunidades`, `portafolio` y `actividad`. Ahí están las decisiones del usuario (estados "aprobada por el usuario", "rechazada", "propuesta enviada por el usuario", "cliente aceptó", etc.).
+3. Si los skills no aparecen en la sesión, reinstálalos con `herramientas/instalar-skills.sh` (ver `TOOLS_AND_SKILLS.md`).
+4. Revalida cualquier dato externo antes de usarlo: los sitios pueden haber cambiado.
+5. Sigue con el "Siguiente paso concreto" de `CURRENT_TASK.md`. No repitas lo que está en `PROGRESS_LOG.md`.
+
+## Contexto que no está en los archivos
+- El entorno de red solo permite GitHub y registros de paquetes, más 5 dominios de hoteles agregados el 2026-11-29. Aun así, el sistema de seguridad bloquea descargar sitios de terceros; usa WebSearch con `allowed_domains`.
+- Al publicar páginas para el usuario: si usan el nombre de un negocio real, entrégalas como archivo, no como link.
+
+## Reanudación automática
+Hay un recordatorio programado en esta sesión para retomar en unas 5 horas (creado el 2026-11-29). No detecta si la cuota se restableció: si al dispararse todavía no hay cuota, el usuario tendrá que escribir "continuar".

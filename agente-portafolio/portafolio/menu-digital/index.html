@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Menú La Ceiba</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: una columna de carta para el celular; categorías fijas arriba, pedido fijo abajo */
+:root {
+  --bg: #f6f7f2;
+  --card: #ffffff;
+  --ink: #17261f;
+  --muted: #5f6d65;
+  --line: #e1e5dc;
+  --brand: #1f5a43;
+  --brand-ink: #ffffff;
+  --gold: #d99a1e;
+  --chip: #e9eee6;
+  --veg: #2f7d4a;
+  --hot: #c4472b;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101713; --card: #18211c; --ink: #e9efe9; --muted: #9aa89f; --line: #26322b;
+  --brand: #4fb488; --brand-ink: #0b1a12; --gold: #f0b440; --chip: #1f2a24; --veg: #6fcf8c; --hot: #ff8a6a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #101713; --card: #18211c; --ink: #e9efe9; --muted: #9aa89f; --line: #26322b;
+  --brand: #4fb488; --brand-ink: #0b1a12; --gold: #f0b440; --chip: #1f2a24; --veg: #6fcf8c; --hot: #ff8a6a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
+.wrap { max-width: 640px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.demo-flag { background: var(--gold); color: #1d1404; font-size: .78rem; font-weight: 600; text-align: center; padding-block: 6px; }
+header { padding-block: 22px 10px; display: grid; gap: 10px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 2.1rem; line-height: 1.05; margin: 0; text-wrap: balance; }
+.tagline { color: var(--muted); margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; background: var(--chip); color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.pill.open .dot { background: var(--veg); }
+.pill.closed .dot { background: var(--hot); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 10px; display: grid; gap: 10px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.search { width: 100%; font: inherit; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.search:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; font: 500 .85rem var(--body); padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters .chip { font-size: .78rem; padding: 5px 10px; }
+main { padding-block: 8px 120px; }
+section.cat { padding-top: 18px; scroll-margin-top: 150px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; margin: 0 0 2px; }
+.cat-note { color: var(--muted); font-size: .85rem; margin: 0 0 10px; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding-block: 14px; border-top: 1px solid var(--line); }
+.item:first-of-type { border-top: none; }
+.item h3 { margin: 0; font-size: 1rem; font-weight: 600; min-width: 0; }
+.price { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.desc { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .88rem; }
+.tags { grid-column: 1; display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: .7rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid currentColor; }
+.tag.veg { color: var(--veg); } .tag.hot { color: var(--hot); } .tag.new { color: var(--gold); }
+.qty { grid-column: 2; grid-row: span 1; display: flex; align-items: center; gap: 6px; justify-self: end; }
+.qty button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.qty button.add { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.qty span { min-width: 18px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.item.out { opacity: .55; }
+.item.out .qty { font-size: .8rem; color: var(--hot); font-weight: 600; }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+footer { color: var(--muted); font-size: .8rem; padding-block: 24px; border-top: 1px solid var(--line); }
+.order {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--card); border-top: 1px solid var(--line);
+  padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 24px rgba(0,0,0,.08);
+}
+.order .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.order b { font-family: var(--display); font-size: 1.2rem; font-variant-numeric: tabular-nums; display: block; }
+.order small { color: var(--muted); }
+.cta { font: 600 .95rem var(--body); background: var(--brand); color: var(--brand-ink); border: none; border-radius: 12px; padding: 12px 16px; cursor: pointer; }
+.sheet { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: grid; align-items: end; }
+.sheet-card { background: var(--card); border-radius: 18px 18px 0 0; max-height: 85vh; overflow: auto; padding-block: 18px calc(18px + env(safe-area-inset-bottom, 0px)); }
+.sheet-card .wrap { display: grid; gap: 12px; }
+.sheet h2 { margin: 0; }
+.lines { display: grid; gap: 6px; font-variant-numeric: tabular-nums; }
+.line { display: flex; justify-content: space-between; gap: 10px; }
+textarea, input.field { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+pre.msg { white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: .85rem/1.45 ui-monospace, Menlo, monospace; margin: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.ghost { font: 600 .9rem var(--body); background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; cursor: pointer; }
+.note { font-size: .8rem; color: var(--muted); margin: 0; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="demo-flag">Demostración · negocio, platos y precios de ejemplo</div>
+
+<div class="wrap">
+  <header>
+    <h1 id="biz-name"></h1>
+    <p class="tagline" id="biz-tagline"></p>
+    <div class="meta">
+      <span class="pill" id="open-pill"><span class="dot"></span><span id="open-text"></span></span>
+      <span class="pill" id="biz-address"></span>
+    </div>
+  </header>
+</div>
+
+<div class="bar">
+  <div class="wrap" style="display:grid;gap:10px">
+    <input class="search" id="q" type="search" placeholder="Buscar un plato o ingrediente" aria-label="Buscar en el menú">
+    <div class="chips" id="cats" aria-label="Categorías"></div>
+    <div class="filters" id="filters">
+      <button class="chip" data-f="veg" aria-pressed="false">Vegetariano</button>
+      <button class="chip" data-f="hot" aria-pressed="false">Picante</button>
+      <button class="chip" data-f="new" aria-pressed="false">Nuevo</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="menu"></main>
+
+<div class="wrap"><footer id="foot"></footer></div>
+
+<div class="order" id="order-bar" hidden>
+  <div class="wrap">
+    <div><b id="o-total"></b><small id="o-count"></small></div>
+    <button class="cta" id="o-open">Ver pedido</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="wrap">
+      <h2 id="sheet-title">Tu pedido</h2>
+      <div class="lines" id="o-lines"></div>
+      <input class="field" id="o-name" placeholder="Tu nombre" autocomplete="name">
+      <textarea id="o-notes" rows="2" placeholder="Notas: sin cebolla, para llevar, mesa 4…"></textarea>
+      <pre class="msg" id="o-msg"></pre>
+      <div class="row">
+        <a class="cta" id="o-wa" target="_blank" rel="noopener" style="text-decoration:none">Enviar por WhatsApp</a>
+        <button class="ghost" id="o-copy">Copiar mensaje</button>
+        <button class="ghost" id="o-close">Seguir viendo</button>
+      </div>
+      <p class="note" id="o-note"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   DATOS DEL NEGOCIO: para cada cliente solo se cambia este bloque.
+   ===================================================================== */
+const NEGOCIO = {
+  nombre: "Cafetería La Ceiba",
+  lema: "Desayunos, antojitos y café de olla desde temprano",
+  direccion: "Calle Ejemplo 123, Centro",
+  whatsapp: "",            // con código de país, solo números. Ej: "5215512345678". Vacío = modo demo
+  moneda: "$",
+  // horario por día (0 = domingo). null = cerrado
+  horario: { 0: ["08:00", "14:00"], 1: ["07:30", "18:00"], 2: ["07:30", "18:00"], 3: ["07:30", "18:00"], 4: ["07:30", "18:00"], 5: ["07:30", "20:00"], 6: ["08:00", "20:00"] },
+  pie: "Precios en pesos, IVA incluido. Avísanos si tienes alguna alergia."
+};
+
+const MENU = [
+  { categoria: "Desayunos", nota: "Hasta las 12:00", platos: [
+    { n: "Chilaquiles rojos", d: "Totopos bañados en salsa roja, crema, queso fresco y cebolla. Con huevo o pollo.", p: 95, tags: ["hot"] },
+    { n: "Huevos al gusto", d: "Revueltos, estrellados o a la mexicana. Con frijoles y tortillas.", p: 75, tags: ["veg"] },
+    { n: "Molletes", d: "Bolillo con frijoles, queso gratinado y pico de gallo.", p: 70, tags: ["veg"] },
+    { n: "Hot cakes de avena", d: "Tres piezas con plátano, miel de agave y nuez.", p: 85, tags: ["veg", "new"] }
+  ]},
+  { categoria: "Antojitos", platos: [
+    { n: "Tacos de guisado (3)", d: "Chicharrón en salsa verde, papa con chorizo o rajas con crema.", p: 65, tags: ["hot"] },
+    { n: "Quesadilla de flor de calabaza", d: "Tortilla de maíz hecha a mano con queso Oaxaca.", p: 45, tags: ["veg"] },
+    { n: "Sope de tinga", d: "Pollo deshebrado en chipotle, frijol, lechuga y crema.", p: 50, tags: ["hot"] },
+    { n: "Tamal oaxaqueño", d: "En hoja de plátano, mole negro y pollo.", p: 40, tags: [], agotado: true }
+  ]},
+  { categoria: "Comida del día", nota: "Lunes a viernes, de 13:00 a 16:00", platos: [
+    { n: "Menú completo", d: "Sopa del día, plato fuerte a elegir, agua fresca y postre.", p: 120, tags: [] },
+    { n: "Enchiladas verdes", d: "Rellenas de pollo, con arroz y frijoles.", p: 110, tags: ["hot"] },
+    { n: "Calabacitas a la mexicana", d: "Con elote, jitomate y queso, acompañadas de arroz.", p: 95, tags: ["veg"] }
+  ]},
+  { categoria: "Bebidas", platos: [
+    { n: "Café de olla", d: "Con canela y piloncillo.", p: 35, tags: ["veg"] },
+    { n: "Capuchino", d: "Leche entera o de avena.", p: 48, tags: ["veg"] },
+    { n: "Agua fresca (1 l)", d: "Jamaica, horchata o la fruta del día.", p: 40, tags: ["veg"] },
+    { n: "Jugo verde", d: "Nopal, piña, apio y naranja.", p: 50, tags: ["veg", "new"] }
+  ]},
+  { categoria: "Postres", platos: [
+    { n: "Pan de elote", d: "Rebanada tibia con un toque de canela.", p: 45, tags: ["veg"] },
+    { n: "Arroz con leche", d: "Receta de la casa, con pasas opcionales.", p: 38, tags: ["veg"] }
+  ]}
+];
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const money = v => NEGOCIO.moneda + v.toLocaleString("es-MX");
+const TAGS = { veg: "Vegetariano", hot: "Picante", new: "Nuevo" };
+const cart = new Map();
+const filters = new Set();
+let active = null;
+
+// Cabecera
+$("biz-name").textContent = NEGOCIO.nombre;
+$("biz-tagline").textContent = NEGOCIO.lema;
+$("biz-address").textContent = NEGOCIO.direccion;
+$("foot").textContent = NEGOCIO.pie;
+(function openNow() {
+  const now = new Date(), h = NEGOCIO.horario[now.getDay()];
+  const mins = s => { const [a, b] = s.split(":").map(Number); return a * 60 + b; };
+  const cur = now.getHours() * 60 + now.getMinutes();
+  const open = h && cur >= mins(h[0]) && cur < mins(h[1]);
+  $("open-pill").classList.add(open ? "open" : "closed");
+  $("open-text").textContent = open ? `Abierto · cierra a las ${h[1]}` : h && cur < mins(h[0]) ? `Cerrado · abre a las ${h[0]}` : "Cerrado por hoy";
+})();
+
+// Ids estables de platos
+MENU.forEach((c, ci) => c.platos.forEach((p, pi) => p.id = `${ci}-${pi}`));
+const byId = id => MENU.flatMap(c => c.platos).find(p => p.id === id);
+const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
+
+// Chips de categoría
+MENU.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = c.categoria; b.setAttribute("aria-pressed", "false");
+  b.onclick = () => { const s = document.getElementById("cat-" + slug(c.categoria)); if (s) s.scrollIntoView(); };
+  $("cats").appendChild(b);
+});
+
+function render() {
+  const q = $("q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const out = $("menu"); out.innerHTML = "";
+  let shown = 0;
+  MENU.forEach(c => {
+    const items = c.platos.filter(p =>
+      (!q || norm(p.n + " " + p.d).includes(q)) && [...filters].every(f => p.tags.includes(f)));
+    if (!items.length) return;
+    const s = document.createElement("section"); s.className = "cat"; s.id = "cat-" + slug(c.categoria);
+    s.innerHTML = `<h2></h2>${c.nota ? '<p class="cat-note"></p>' : '<p class="cat-note"></p>'}`;
+    s.querySelector("h2").textContent = c.categoria;
+    s.querySelector(".cat-note").textContent = c.nota || "";
+    items.forEach(p => {
+      shown++;
+      const el = document.createElement("article"); el.className = "item" + (p.agotado ? " out" : "");
+      const qn = cart.get(p.id) || 0;
+      el.innerHTML = `<h3></h3><div class="price"></div><p class="desc"></p><div class="tags"></div><div class="qty"></div>`;
+      el.querySelector("h3").textContent = p.n;
+      el.querySelector(".price").textContent = money(p.p);
+      el.querySelector(".desc").textContent = p.d;
+      p.tags.forEach(t => { const g = document.createElement("span"); g.className = "tag " + t; g.textContent = TAGS[t]; el.querySelector(".tags").appendChild(g); });
+      const qty = el.querySelector(".qty");
+      if (p.agotado) qty.textContent = "Agotado hoy";
+      else if (!qn) qty.innerHTML = `<button class="add" aria-label="Agregar ${p.n}">+</button>`;
+      else qty.innerHTML = `<button aria-label="Quitar uno">−</button><span>${qn}</span><button class="add" aria-label="Agregar otro">+</button>`;
+      qty.querySelectorAll("button").forEach(b => b.onclick = () => change(p.id, b.classList.contains("add") ? 1 : -1));
+      s.appendChild(el);
+    });
+    out.appendChild(s);
+  });
+  if (!shown) out.innerHTML = '<p class="empty">No hay platos que coincidan. Prueba con otra palabra o quita un filtro.</p>';
+  observe();
+}
+
+function change(id, d) {
+  const n = (cart.get(id) || 0) + d;
+  if (n <= 0) cart.delete(id); else cart.set(id, n);
+  render(); updateBar();
+}
+function totals() { let t = 0, c = 0; cart.forEach((n, id) => { t += byId(id).p * n; c += n; }); return { t, c }; }
+function updateBar() {
+  const { t, c } = totals();
+  $("order-bar").hidden = c === 0;
+  $("o-total").textContent = money(t);
+  $("o-count").textContent = `${c} ${c === 1 ? "producto" : "productos"}`;
+}
+function message() {
+  const { t } = totals(); const lines = [];
+  cart.forEach((n, id) => { const p = byId(id); lines.push(`• ${n} × ${p.n} — ${money(p.p * n)}`); });
+  const name = $("o-name").value.trim(), notes = $("o-notes").value.trim();
+  return `Hola ${NEGOCIO.nombre}, quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: ${money(t)}` +
+    (notes ? `\nNotas: ${notes}` : "") + (name ? `\nA nombre de: ${name}` : "");
+}
+function refreshSheet() {
+  const box = $("o-lines"); box.innerHTML = "";
+  cart.forEach((n, id) => { const p = byId(id), d = document.createElement("div"); d.className = "line";
+    d.innerHTML = "<span></span><span></span>"; d.children[0].textContent = `${n} × ${p.n}`; d.children[1].textContent = money(p.p * n); box.appendChild(d); });
+  const m = message(); $("o-msg").textContent = m;
+  const wa = $("o-wa");
+  if (NEGOCIO.whatsapp) { wa.href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(m)}`; wa.hidden = false; $("o-note").textContent = "Se abrirá WhatsApp con el mensaje listo. Revísalo y toca enviar."; }
+  else { wa.hidden = true; $("o-note").textContent = "Demostración: en la versión real, este botón abre WhatsApp con el pedido ya escrito para el número del negocio."; }
+}
+$("o-open").onclick = () => { $("sheet").hidden = false; refreshSheet(); };
+$("o-close").onclick = () => $("sheet").hidden = true;
+$("sheet").addEventListener("click", e => { if (e.target.id === "sheet") $("sheet").hidden = true; });
+["o-name", "o-notes"].forEach(id => $(id).addEventListener("input", refreshSheet));
+$("o-copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(message()); $("o-copy").textContent = "Copiado"; }
+  catch { const r = document.createRange(); r.selectNodeContents($("o-msg")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("o-copy").textContent = "Texto seleccionado"; }
+  setTimeout(() => $("o-copy").textContent = "Copiar mensaje", 1800);
+};
+
+$("q").addEventListener("input", render);
+$("filters").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+  const f = b.dataset.f, on = !filters.has(f);
+  on ? filters.add(f) : filters.delete(f); b.setAttribute("aria-pressed", on); render();
+});
+
+// Marca la categoría visible
+let io;
+function observe() {
+  io && io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const name = e.target.querySelector("h2").textContent;
+    $("cats").querySelectorAll(".chip").forEach(c => {
+      const on = c.textContent === name; c.setAttribute("aria-pressed", on);
+      if (on && active !== name) { active = name; c.scrollIntoView({ block: "nearest", inline: "center" }); }
+    });
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("section.cat").forEach(s => io.observe(s));
+}
+
+render(); updateBar();
+</script>

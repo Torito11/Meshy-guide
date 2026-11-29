@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Plan Menú Digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: informe de una columna; tabla de viabilidad y mensajes listos para copiar */
+:root {
+  --bg: #f6f7f2; --card: #ffffff; --ink: #17261f; --muted: #5d6b63; --line: #dfe4da;
+  --brand: #1f5a43; --gold: #a86f00; --good: #2f7d4a; --warn: #a86f00; --bad: #b23b22;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101713; --card: #18211c; --ink: #e9efe9; --muted: #9aa89f; --line: #28342d;
+  --brand: #5cc095; --gold: #f0b440; --good: #6fcf8c; --warn: #f0b440; --bad: #ff8a6a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #101713; --card: #18211c; --ink: #e9efe9; --muted: #9aa89f; --line: #28342d;
+  --brand: #5cc095; --gold: #f0b440; --good: #6fcf8c; --warn: #f0b440; --bad: #ff8a6a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15.5px/1.6 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin: 0; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.08; margin: 6px 0 10px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; margin: 40px 0 10px; text-wrap: balance; }
+h3 { font-size: 1rem; margin: 18px 0 6px; }
+p, li { max-width: 68ch; }
+.lead { font-size: 1.05rem; color: var(--muted); margin: 0; }
+a { color: var(--brand); }
+.verdict { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 10px; padding: 14px 16px; }
+.verdict b { font-family: var(--display); }
+ul, ol { padding-left: 1.2em; }
+li { margin-bottom: 6px; }
+.src { font-size: .9rem; }
+.src li span { color: var(--muted); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .92rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+.lvl { font-weight: 600; white-space: nowrap; }
+.lvl.good { color: var(--good); } .lvl.warn { color: var(--warn); } .lvl.bad { color: var(--bad); }
+.price { font-variant-numeric: tabular-nums; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+.msg { white-space: pre-wrap; font: .9rem/1.55 var(--body); margin: 8px 0 10px; }
+button { font: 600 .85rem var(--body); background: var(--brand); color: var(--bg); border: none; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; margin-top: 10px; }
+.step b.n { font-family: var(--display); width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: var(--bg); display: grid; place-items: center; font-size: .9rem; }
+.step div { min-width: 0; }
+.warn-box { border-left-color: var(--warn); }
+.small { font-size: .85rem; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Investigación · 29 de noviembre de 2026</p>
+  <h1>Menús digitales para cafeterías y restaurantes pequeños</h1>
+  <p class="lead">Muchos negocios de comida muestran su carta como PDF o como fotos en Instagram, que se leen mal en el celular. Un menú web sencillo, con pedido por WhatsApp, lo puede producir Claude casi entero y se puede vender varias veces a negocios del barrio.</p>
+  <div class="verdict"><b>Veredicto:</b> viable como primer servicio, con ingresos bajos por cliente y mucha competencia en línea. Funciona mejor vendiendo en persona a negocios cercanos, con un adulto a cargo de cobros y acuerdos. No hay ingresos garantizados.</div>
+
+  <h2>1. Oportunidad</h2>
+  <p>El problema: la carta de muchos negocios pequeños vive en un PDF pensado para imprimir, en fotos de Instagram o en un código QR que abre un archivo desactualizado. En el celular hay que hacer zoom, no se puede buscar y no se sabe qué está agotado.</p>
+  <p>Quién lo tiene: cafeterías, fondas, taquerías, panaderías y comida para llevar que no tienen página web o no pueden pagar una agencia.</p>
+  <p>La solución: una página de menú rápida en el celular, con categorías, buscador, horario en vivo, platos agotados y un botón que arma el pedido y lo manda por WhatsApp. Se aloja gratis y se conecta a un QR que no caduca.</p>
+
+  <h2>2. Evidencia</h2>
+  <ul class="src">
+    <li><a href="https://www.fiverr.com/cemsid/create-a-qr-code-digital-menu-for-your-restaurant-in-48-hours" target="_blank" rel="noopener">Fiverr: decenas de vendedores ofrecen menús digitales con QR</a> <span>(otros ejemplos: <a href="https://fiverr.com/digitalenablers/create-a-digital-qr-code-menu-for-your-restaurant" target="_blank" rel="noopener">1</a>, <a href="https://fiverr.com/alimemon07/create-a-digital-qr-code-scan-menu-for-restaurants-or-cafes" target="_blank" rel="noopener">2</a>, <a href="https://fiverr.com/lab2222/create-a-multilingual-digital-restaurant-menu-with-an-admin-panel" target="_blank" rel="noopener">3</a>). Hay demanda pagada, y también mucha competencia. Los pocos precios visibles rondan "hasta 50 dólares".</span></li>
+    <li><a href="https://www.workana.com/job/menu-carta-online-interactiva" target="_blank" rel="noopener">Workana: proyectos publicados de "menú/carta online interactiva"</a> <span>y <a href="https://www.workana.com/job/menu-web" target="_blank" rel="noopener">"menú web"</a>, en español. Confirma demanda en Latinoamérica, aunque no muestran presupuesto.</span></li>
+    <li><a href="https://www.jivochat.com/blog/tools/qr-code-menus-what-restaurants-get-wrong-and-how-to-fix.html" target="_blank" rel="noopener">Jivochat: errores comunes con menús QR</a> <span>(QR que abren PDF o menús viejos).</span></li>
+    <li><a href="https://menutrinfo.com/?p=18698" target="_blank" rel="noopener">MenuTrinfo</a> <span>describe menús con versiones distintas en la web, en apps de reparto y en papel.</span></li>
+    <li><a href="https://www.owner.com/blog/common-restaurant-website-mistakes" target="_blank" rel="noopener">Owner.com</a> <span>y <a href="https://www.lifelinedesign.ca/blogs/dear-restaurants-stop-using-pdf-menus" target="_blank" rel="noopener">Lifeline Design</a> señalan el PDF como error frecuente. Ojo: son empresas que venden webs. Owner.com dice que Google no lee PDF; en realidad Google sí los indexa, pero los muestra peor que una página normal.</span></li>
+    <li><a href="https://get.popmenu.com/post/make-an-online-menu-for-your-restaurant" target="_blank" rel="noopener">Popmenu</a> <span>afirma que casi 1 de cada 3 clientes se va si encuentra un menú en PDF. Es un dato de una empresa interesada; no lo usaría como argumento de venta sin otra fuente.</span></li>
+    <li><a href="https://impactotic.co/micrositios-tic/zoho/democratizacion-tecnologica-pymes-america-latina/" target="_blank" rel="noopener">Impactotic</a> <span>atribuye a la CEPAL que el 96 % de las pymes latinoamericanas no tiene presencia web. No encontré el estudio original, así que no está verificado. <a href="https://thelogisticsworld.com/historico/tienen-pymes-digitales-retos-en-centroamerica" target="_blank" rel="noopener">Otra fuente</a> habla de cerca de la mitad en Centroamérica.</span></li>
+  </ul>
+  <p class="small">No encontré hilos de Reddit específicos con la búsqueda disponible. La evidencia más fuerte es que existe un mercado de pago activo en Fiverr y Workana.</p>
+
+  <h2>3. Viabilidad</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Criterio</th><th>Evaluación</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Demanda</td><td class="lvl good">Media-alta</td><td>Hay pedidos y gigs activos en dos plataformas, y casi todo negocio de comida tiene carta.</td></tr>
+        <tr><td>Competencia</td><td class="lvl bad">Alta</td><td>Muchos vendedores en Fiverr y apps de menú con plan gratis. En línea es difícil destacar.</td></tr>
+        <tr><td>Dificultad</td><td class="lvl good">Baja</td><td>La plantilla ya está hecha; para cada cliente solo se cambian los datos.</td></tr>
+        <tr><td>Tiempo por cliente</td><td class="lvl good">1-2 horas</td><td>Pasar la carta a la plantilla, revisar precios con el dueño, publicar y hacer el QR.</td></tr>
+        <tr><td>Inversión</td><td class="lvl good">Cero</td><td>Alojamiento gratis (GitHub Pages) y generador de QR gratis. Imprimir los QR lo paga el negocio.</td></tr>
+        <tr><td>Conseguir cliente</td><td class="lvl warn">Media</td><td>Fácil en persona con negocios conocidos; difícil en plataformas por competencia y edad mínima.</td></tr>
+        <tr><td>Ingreso por venta</td><td class="lvl warn">Bajo</td><td>Es un servicio barato. Se gana con varios clientes y con actualizaciones mensuales.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Solución creada</h2>
+  <p><a href="https://claude.ai/artifact/RpCeFbJgG9xPmaEkqQzKp9" target="_blank" rel="noopener">Demo del menú: Cafetería La Ceiba (negocio de ejemplo)</a></p>
+  <ul>
+    <li>Diseño pensado para el celular, con modo claro y oscuro.</li>
+    <li>Categorías fijas arriba y buscador que entiende palabras sin acentos.</li>
+    <li>Filtros de vegetariano, picante y nuevo.</li>
+    <li>Indicador de abierto o cerrado según el horario real del día.</li>
+    <li>Platos marcados como "agotado hoy".</li>
+    <li>Carrito que arma el mensaje del pedido con total, notas y nombre, y lo abre en WhatsApp con el número del negocio.</li>
+    <li>Todos los datos del negocio están en un solo bloque al inicio del archivo. Para un cliente nuevo, Claude cambia ese bloque a partir de una foto de la carta.</li>
+  </ul>
+  <p>Es un archivo único sin mensualidad, sin anuncios y sin depender de una app de terceros. Esa es la diferencia frente a las apps de menú con plan gratis.</p>
+
+  <h2>5. Entregables</h2>
+  <ul>
+    <li><b>Demo y plantilla:</b> la página del menú (el link de arriba). Sirve como portafolio y como base para cada cliente.</li>
+    <li><b>Este informe:</b> evidencia, viabilidad, precios y mensajes.</li>
+  </ul>
+  <p class="small">Los archivos están guardados en el espacio temporal de esta sesión. Si quieres conservarlos, pídeme que los suba a un repositorio de tu GitHub.</p>
+
+  <h2>6. Monetización</h2>
+  <h3>Precios sugeridos</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Paquete</th><th>Incluye</th><th>Precio orientativo</th></tr></thead>
+      <tbody>
+        <tr><td>Primer cliente</td><td>Menú completo a cambio de permiso para mostrarlo como ejemplo y una opinión real</td><td class="price">Gratis</td></tr>
+        <tr><td>Menú básico</td><td>Menú web, QR y archivo imprimible para mesas</td><td class="price">US$20-40 en moneda local</td></tr>
+        <tr><td>Menú + WhatsApp</td><td>Lo anterior, con carrito de pedidos por WhatsApp</td><td class="price">US$35-60 en moneda local</td></tr>
+        <tr><td>Actualizaciones</td><td>Cambios de precios, platos y agotados</td><td class="price">US$5-10 al mes o por cambio</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Referencia: los gigs de Fiverr con precio visible están en "hasta 50 dólares". Para negocios de barrio en Latinoamérica conviene ajustar a lo que pagan por servicios parecidos, como la impresión de cartas.</p>
+
+  <h3>Dónde ofrecerlo</h3>
+  <ul>
+    <li><b>En persona:</b> negocios de familiares, conocidos y del barrio. Es el canal más realista para empezar.</li>
+    <li><b>Grupos locales:</b> grupos de comerciantes de tu zona, publicando solo con permiso del administrador y de un adulto.</li>
+    <li><b>Fiverr y Workana:</b> más adelante. Suelen exigir mayoría de edad para vender, así que tendría que ser con la cuenta y supervisión de un adulto, revisando sus términos.</li>
+  </ul>
+
+  <h3>Mensaje de presentación (para enviar con el permiso de un adulto)</h3>
+  <div class="card">
+    <div class="msg" id="m1">Hola, soy [tu nombre], vivo por aquí cerca y suelo comer en [nombre del negocio].
+Vi que la carta en Instagram está en fotos y en el celular cuesta un poco leer los precios. Hice un ejemplo de menú digital que se ve bien en el celular, tiene buscador y permite mandar el pedido por WhatsApp ya escrito: [link de la demo]
+Si les interesa, puedo hacer el de ustedes con su carta actual, sin costo, a cambio de poder mostrarlo como ejemplo. Si no, ¡gracias igual!</div>
+    <button data-copy="m1">Copiar mensaje</button>
+  </div>
+  <h3>Descripción del servicio</h3>
+  <div class="card">
+    <div class="msg" id="m2">Menú digital para tu negocio de comida
+Tu carta en una página que se lee bien en cualquier celular: categorías, buscador, horario, platos agotados y pedidos por WhatsApp con el total ya calculado. Incluye código QR para tus mesas o mostrador. Sin mensualidades ni anuncios. Cambios de precios cuando los necesites.</div>
+    <button data-copy="m2">Copiar descripción</button>
+  </div>
+
+  <h3>Cómo se entrega</h3>
+  <div class="step"><b class="n">1</b><div>El negocio manda una foto de su carta, su horario y su número de WhatsApp.</div></div>
+  <div class="step"><b class="n">2</b><div>Claude pasa la carta a la plantilla. El dueño revisa precios y nombres antes de publicar.</div></div>
+  <div class="step"><b class="n">3</b><div>Se publica gratis en GitHub Pages con una dirección propia.</div></div>
+  <div class="step"><b class="n">4</b><div>Se crea un QR estático (no caduca, no cobra mensualidad) y una hoja imprimible para las mesas.</div></div>
+
+  <h3>Riesgos</h3>
+  <div class="card warn-box">
+    <ul>
+      <li>Precio bajo por venta: para ganar algo real se necesitan varios clientes o cobros mensuales.</li>
+      <li>Apps de menú gratis: algunos negocios preferirán hacerlo solos.</li>
+      <li>Precios desactualizados: si el negocio cambia precios y nadie actualiza la página, el cliente final se molesta. Por eso conviene ofrecer actualizaciones.</li>
+      <li>Edad: cobros, acuerdos y cuentas de plataformas tienen que pasar por un adulto responsable.</li>
+    </ul>
+  </div>
+
+  <h2>7. Siguiente paso</h2>
+  <p><b>Elige un negocio de comida que conozcas</b> (de tu familia o del barrio) y, junto con un adulto, muéstrales la demo en tu celular. Si aceptan, mándame una foto de su carta y su horario, y te hago su menú personalizado para entregarlo gratis como primer ejemplo de portafolio.</p>
+</div>
+
+<script>
+document.querySelectorAll("button[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const el = document.getElementById(b.dataset.copy), t = el.textContent, label = b.textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = "Copiado"; }
+  catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Texto seleccionado"; }
+  setTimeout(() => b.textContent = label, 1800);
+}));
+</script>
