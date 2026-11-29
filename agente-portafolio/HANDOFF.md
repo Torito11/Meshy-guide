@@ -13,4 +13,4 @@ Para una sesión nueva de Claude (o esta misma después de una pausa):
 - Al publicar páginas para el usuario: si usan el nombre de un negocio real, entrégalas como archivo, no como link.
 
 ## Reanudación automática
-Hay un recordatorio programado en esta sesión para retomar en unas 5 horas (creado el 2026-11-29). No detecta si la cuota se restableció: si al dispararse todavía no hay cuota, el usuario tendrá que escribir "continuar".
+Hubo un recordatorio programado que se disparó el 2026-11-29 a las 09:45 UTC; no queda otro programado. No detecta si la cuota se restableció: si al dispararse todavía no hay cuota, el usuario tendrá que escribir "continuar".

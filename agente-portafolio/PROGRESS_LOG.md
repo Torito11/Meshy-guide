@@ -9,3 +9,6 @@
 - Demo de reserva directa construida y probada (Playwright, 390 px y 1280 px, sin errores ni desborde).
 - Informe privado publicado. Panel de seguimiento con base de datos publicado y cargado con 4 oportunidades, 4 proyectos y 4 entradas de actividad.
 - Archivos de estado creados en `agente-portafolio/`.
+- Reanudación programada (09:45 UTC): sin decisiones nuevas en el panel.
+- Segunda oportunidad: clínica odontológica en Boyacá con tres números de contacto distintos y páginas duplicadas en Google. Informe privado, demo de citas por tratamiento (probada con Playwright) y panel actualizados.
+- Revisadas y descartadas 2 veterinarias en Santander.

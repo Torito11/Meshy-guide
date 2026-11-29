@@ -1,17 +1,15 @@
 # Tarea actual
 
-Actualizado: 2026-11-29
+Actualizado: 2026-11-29 10:05 UTC
 
-## Terminado en este ciclo
-- Cliente potencial elegido: hotel en Boyacá (detalles en el panel y en el informe privado).
-- Auditoría con el skill `seo-audit`, correcciones listas, demo de reserva directa probada con Playwright.
-- Panel de seguimiento publicado y cargado con los datos reales.
-- Archivos de estado creados en `agente-portafolio/`.
+## Terminado
+- Ciclo 1: cliente potencial opp-1 (hotelería, Boyacá). Propuesta preparada.
+- Ciclo 2 (reanudación programada): sin decisiones nuevas del usuario. Cliente potencial opp-5 (salud oral, Boyacá) con informe privado, demo de citas y panel actualizado.
 
 ## Bloqueado
-- Abrir sitios web de negocios directamente: el sistema de seguridad del entorno lo bloquea, incluso con los dominios permitidos en la red. Alternativa usada: búsqueda web, que muestra lo que Google tiene indexado.
+- Abrir sitios de terceros directamente: bloqueado por el sistema de seguridad. Se usa WebSearch con `allowed_domains`.
 
 ## Siguiente paso concreto
-1. Leer el panel (`ArtifactData list` de `oportunidades` en el panel) para ver si el usuario registró alguna decisión.
-2. Si no hay decisión nueva: buscar la segunda oportunidad en otro sector (por ejemplo, consultorios, talleres o tiendas en Colombia con web propia) usando búsquedas limitadas al dominio para verificar títulos y páginas indexadas.
-3. Crear la demo, agregarla al panel y actualizar estos archivos.
+1. Leer el panel para ver decisiones del usuario sobre opp-1 y opp-5.
+2. Si aprobó alguna: preparar la versión final con los datos que el negocio entregue (fotos, número elegido, tarifas).
+3. Si no hay decisiones: no acumular más propuestas sin revisar. Mejor ampliar el portafolio con un proyecto de otro tipo (catálogo de productos o landing de servicios) usando datos de ejemplo.
