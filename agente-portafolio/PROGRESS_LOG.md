@@ -14,3 +14,4 @@
 - Revisadas y descartadas 2 veterinarias en Santander.
 - El usuario pidió quitar el Kit Gamer del portafolio: quitado del panel y del repositorio.
 - Búsqueda de publicaciones reales en Workana (animación y Meta Ads): 5 anotadas en el panel; 3 esperan decisión del usuario. Claude no puede postular ni escribir a clientes: no tiene cuentas y las plataformas piden mayoría de edad.
+- Búsqueda de proyectos recientes en Workana: el buscador web indexa Workana con meses de retraso (lo más nuevo en diseño fue de mayo de 2026). Se propuso al usuario que copie links desde Workana ordenado por fecha.
